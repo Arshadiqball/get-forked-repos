@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - GitHub Fork Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">🍴 GitHub Fork Automation</a>
+      <ul class="nav-links">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/keywords">Keywords</a></li>
+        <li><a href="/settings" class="active">Settings</a></li>
+        <li><a href="/logs">Logs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Settings</h1>
+      <p class="page-description">Configure your GitHub integration and automation schedule</p>
+    </div>
+
+    <!-- Settings Form -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Configuration</h2>
+      </div>
+      <form id="settings-form" onsubmit="event.preventDefault(); saveSettings();">
+        <div class="form-group">
+          <label class="form-label" for="github-token">GitHub Personal Access Token *</label>
+          <input 
+            type="password" 
+            id="github-token" 
+            name="github_token" 
+            class="form-input" 
+            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+          >
+          <div class="form-help">
+            Your GitHub Personal Access Token with <code>public_repo</code> scope.
+            <br>
+            <a href="https://github.com/settings/tokens" target="_blank" style="color: var(--primary-light);">
+              Generate a new token →
+            </a>
+          </div>
+          <div id="token-status" class="mt-2"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="run-interval">Run Interval (minutes)</label>
+          <input 
+            type="number" 
+            id="run-interval" 
+            name="run_interval_minutes" 
+            class="form-input" 
+            min="1"
+            max="1440"
+            value="10"
+            required
+          >
+          <div class="form-help">
+            How often the automation should run (in minutes). Minimum: 1, Maximum: 1440 (24 hours)
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+      </form>
+    </div>
+
+    <!-- Information Card -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">How to Get a GitHub Token</h2>
+      </div>
+      <div>
+        <ol style="list-style: decimal; padding-left: 1.5rem; color: var(--gray-600); line-height: 2;">
+          <li>Go to <a href="https://github.com/settings/tokens" target="_blank" style="color: var(--primary-light);">GitHub Settings → Developer settings → Personal access tokens</a></li>
+          <li>Click "Generate new token (classic)"</li>
+          <li>Give it a descriptive name (e.g., "Fork Automation")</li>
+          <li>Select the <strong>public_repo</strong> scope</li>
+          <li>Click "Generate token"</li>
+          <li>Copy the token and paste it above</li>
+        </ol>
+        <div class="alert alert-warning mt-3">
+          <strong>Important:</strong> Keep your token secure. Never share it or commit it to version control.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
+

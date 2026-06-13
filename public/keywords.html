@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keywords - GitHub Fork Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">🍴 GitHub Fork Automation</a>
+      <ul class="nav-links">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/keywords" class="active">Keywords</a></li>
+        <li><a href="/settings">Settings</a></li>
+        <li><a href="/logs">Logs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Keywords</h1>
+      <p class="page-description">Manage search keywords for repository discovery</p>
+    </div>
+
+    <!-- Add Keyword Form -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Add New Keyword</h2>
+      </div>
+      <form id="keyword-form" onsubmit="event.preventDefault(); addKeyword();">
+        <div class="form-group">
+          <label class="form-label" for="keyword">Keyword *</label>
+          <input 
+            type="text" 
+            id="keyword" 
+            name="keyword" 
+            class="form-input" 
+            placeholder="e.g., jobs, scheduler, automation"
+            required
+          >
+          <div class="form-help">The search term to find repositories on GitHub</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="language">Language (Optional)</label>
+            <select id="language" name="language" class="form-select">
+              <option value="">Any Language</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="TypeScript">TypeScript</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="Go">Go</option>
+              <option value="Rust">Rust</option>
+              <option value="PHP">PHP</option>
+              <option value="Ruby">Ruby</option>
+              <option value="C++">C++</option>
+              <option value="C">C</option>
+              <option value="C#">C#</option>
+              <option value="Swift">Swift</option>
+              <option value="Kotlin">Kotlin</option>
+              <option value="Dart">Dart</option>
+            </select>
+            <div class="form-help">Filter repositories by programming language</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="min_stars">Minimum Stars (Optional)</label>
+            <input 
+              type="number" 
+              id="min_stars" 
+              name="min_stars" 
+              class="form-input" 
+              placeholder="e.g., 10"
+              min="0"
+            >
+            <div class="form-help">Only include repositories with at least this many stars</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" name="enabled" checked style="width: auto;">
+            <span>Enable this keyword</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Keyword</button>
+      </form>
+    </div>
+
+    <!-- Keywords List -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Active Keywords</h2>
+      </div>
+      <table class="table" id="keywords-table">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Language</th>
+            <th>Min Stars</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" class="text-center">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
+

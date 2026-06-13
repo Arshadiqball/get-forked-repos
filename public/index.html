@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - GitHub Fork Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">🍴 GitHub Fork Automation</a>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Dashboard</a></li>
+        <li><a href="/keywords">Keywords</a></li>
+        <li><a href="/settings">Settings</a></li>
+        <li><a href="/logs">Logs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-description">Monitor your automated repository forking service</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="total-repos">-</div>
+        <div class="stat-label">Total Repositories Forked</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-value" id="total-keywords">-</div>
+        <div class="stat-label">Active Keywords</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-value" id="forks-today">-</div>
+        <div class="stat-label">Forks Today</div>
+      </div>
+      
+      <div class="stat-card">
+        <div id="last-run">
+          <div class="stat-value">-</div>
+          <div class="stat-label">Last Run</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Card -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Actions</h2>
+        <div id="scheduler-status"></div>
+      </div>
+      <button id="run-job-btn" class="btn btn-primary" onclick="runJob()">
+        Run Job Now
+      </button>
+      <p class="form-help mt-2">Manually trigger a repository search and fork job</p>
+    </div>
+
+    <!-- Quick Info Card -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Quick Information</h2>
+      </div>
+      <div>
+        <p style="margin-bottom: 1rem; color: var(--gray-600);">
+          This service automatically searches GitHub repositories based on your configured keywords and forks matching repositories into your account.
+        </p>
+        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--gray-600);">
+          <li>Jobs run automatically every 10 minutes (configurable in Settings)</li>
+          <li>Already forked repositories are automatically skipped</li>
+          <li>GitHub rate limits are respected and handled automatically</li>
+          <li>All activity is logged and can be viewed in the Logs page</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
+
